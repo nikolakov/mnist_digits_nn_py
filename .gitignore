@@ -1,0 +1,8 @@
+.DS_Store
+
+*.pkl
+data/
+
+.vscode
+
+__pycache__/
