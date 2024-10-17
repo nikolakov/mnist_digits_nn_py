@@ -29,7 +29,7 @@ def read_images(filename: str) -> list[Image]:
         )
         images.append(image)
 
-    return images
+    return [np.reshape(x, (784, 1)) for x in images]
 
 
 def read_labels(filename: str) -> list[VectorLabel]:
@@ -42,7 +42,7 @@ def read_labels(filename: str) -> list[VectorLabel]:
     output_vectors = []
 
     for label in labels:
-        output = np.zeros(10, dtype=np.float32)
+        output = np.zeros((10, 1), dtype=np.float32)
         output[label] = 1.0
         output_vectors.append(output)
 

@@ -10,7 +10,7 @@ class NeuralNetwork(object):
         self.weights = [
             np.random.randn(y, x) for x, y in zip(layer_sizes[:-1], layer_sizes[1:])
         ]
-        self.biases = [np.random.randn(y) for y in layer_sizes[1:]]
+        self.biases = [np.random.randn(y, 1) for y in layer_sizes[1:]]
         self.cost = cost
 
     def forward_propagation(self, input: np.ndarray) -> np.ndarray:
@@ -40,13 +40,13 @@ class NeuralNetwork(object):
             if test_data:
                 print(f"Epoch {epoch}: {self.evaluate(test_data)} / {len(test_data)}")
 
-            diff = (datetime.now() - start_time).microseconds
-            print(f"{diff / 1000000}s")
+            diff = (datetime.now() - start_time).seconds + (
+                datetime.now() - start_time
+            ).microseconds / 1000000.0
+            print(f"{diff}s")
             times.append(diff)
 
-        print(
-            f"Mean: {stat.mean(times) / 1000000.0}s, stdev: {stat.stdev(times) / 1000000.0}s"
-        )
+        print(f"Mean: {stat.mean(times)}s, stdev: {stat.stdev(times)}s")
 
     def update_mini_batch(self, mini_batch, eta):
         nabla_b = [np.zeros(b.shape) for b in self.biases]
