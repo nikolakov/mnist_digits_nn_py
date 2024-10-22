@@ -5,13 +5,12 @@ from math_utils import sigmoid, sigmoid_prime
 
 
 class NeuralNetwork(object):
-    def __init__(self, layer_sizes: list[int], cost):
+    def __init__(self, layer_sizes: list[int]):
         self.layer_sizes = layer_sizes
         self.weights = [
             np.random.randn(y, x) for x, y in zip(layer_sizes[:-1], layer_sizes[1:])
         ]
         self.biases = [np.random.randn(y, 1) for y in layer_sizes[1:]]
-        self.cost = cost
 
     def forward_propagation(self, input: np.ndarray) -> np.ndarray:
         a = input
@@ -76,7 +75,7 @@ class NeuralNetwork(object):
             zs.append(z)
             activations.append(sigmoid(z))
 
-        delta = self.cost.derivative(activations[-1], output) * sigmoid_prime(zs[-1])
+        delta = (activations[-1] - output) * sigmoid_prime(zs[-1])
         nabla_b[-1] = delta
         nabla_w[-1] = np.dot(delta, activations[-2].transpose())
 
