@@ -1,9 +1,10 @@
 from typing import overload
 import numpy as np
+from numpy.typing import NDArray
 
 
 @overload
-def sigmoid(x: np.ndarray) -> np.ndarray: ...
+def sigmoid(x: NDArray[np.float32]) -> NDArray[np.float32]: ...
 
 
 @overload
@@ -15,7 +16,7 @@ def sigmoid(x):
 
 
 @overload
-def sigmoid_prime(x: np.ndarray) -> np.ndarray: ...
+def sigmoid_prime(x: NDArray[np.float32]) -> NDArray[np.float32]: ...
 
 
 @overload

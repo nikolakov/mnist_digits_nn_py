@@ -2,6 +2,7 @@
 
 *.pkl
 data/
+model.json
 
 .vscode
 

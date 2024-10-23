@@ -1,13 +1,13 @@
 import numpy as np
+from math_utils import sigmoid_prime
 
 
 class QuadraticCost(object):
-    def __init__(self) -> None:
-        pass
-
-    def cost(self, activations, expected):
-        diff = expected - activations
+    @staticmethod
+    def cost(a, y):
+        diff = a - y
         return 0.5 * np.dot(diff, diff)
 
-    def derivative(self, activations, expected):
-        return activations - expected
+    @staticmethod
+    def derivative(z, a, y):
+        return (a - y) * sigmoid_prime(z)

@@ -1,15 +1,12 @@
 import numpy as np
+from cost_interface import CostInterface
 
 
-class CrossEntropyCost(object):
-    def __init__(self) -> None:
-        pass
+class CrossEntropyCost(CostInterface):
+    @staticmethod
+    def cost(a, y):
+        return float(np.sum(np.nan_to_num(-y * np.log(a) - (1 - y) * np.log(1 - a))))
 
-    def cost(self, a, y):
-        sum = 0
-        for i in range(len(a)):
-            sum += -1 * (y[i] * np.log(a[i]) + (1 - y[i]) * np.log(1 - a[i]))
-        return sum
-
-    def derivative(self, a, y):
-        return (a - y) / a * (1 - a)
+    @staticmethod
+    def derivative(z, a, y):
+        return a - y
